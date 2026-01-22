@@ -48,3 +48,33 @@ Para entrar nos servidores:
 vagrant ssh server1
 vagrant ssh server2
 
+
+
+sudo apt install -y ansible
+
+ansible --version
+# ansible [core 2.16.3]
+
+mkdir -p ansible/{inventories,playbooks,roles}
+
+touch ansible/ansible.cfg
+
+Estrutura do vagrant:
+.
+├── Vagrantfile
+└── ansible
+    ├── ansible.cfg
+    ├── inventories
+    │   └── hosts.ini
+    └── playbooks
+        └── nginx.yml
+
+Rodar no diretório do Ansible:
+cd ansible
+ansible-playbook playbooks/nginx.yml
+
+Para testar os resultados:
+
+curl http://192.168.56.10
+curl http://192.168.56.11
+
