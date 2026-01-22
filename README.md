@@ -253,6 +253,47 @@ curl http://192.168.56.11
 
 O retorno esperado é a página padrão do Nginx em ambas as máquinas.
 
+## 7. Lidar com o encerramento das máquinas:
+### Desligar as máquinas:
+```bash
+vagrant halt
+```
+
+Ou individualmente:
+```bash
+vagrant halt server1
+vagrant halt server2
+```
+
+✔️ As VMs ficam desligadas, mas continuam existindo.
+
+### Suspender as VMs (salva estado na memória e permite retomar exatamente de onde parou):
+```bash
+vagrant suspend
+```
+
+Para voltar:
+```bash
+vagrant resume
+```
+
+### Destruir as VMs (apaga tudo):
+```bash
+vagrant destroy
+```
+
+Máquina por máquina:
+```bash
+vagrant destroy server1
+```
+
+### Ciclo padrão para o laboratório:
+```bash
+vagrant up
+ansible-playbook playbooks/nginx.yml
+vagrant destroy -f
+```
+
 ---
 
 Este laboratório serve como base sólida para evolução em automação e infraestrutura como código.
