@@ -1,0 +1,18 @@
+- name: Instalar e configurar Nginx
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Atualizar cache de pacotes
+      apt:
+        update_cache: yes
+
+    - name: Instalar Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Garantir que o Nginx esteja ativo
+      service:
+        name: nginx
+        state: started
+        enabled: true
