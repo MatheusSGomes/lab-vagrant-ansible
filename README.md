@@ -98,12 +98,6 @@ Vagrant 2.4.9
 
 ## 3. Criação do ambiente Vagrant
 
-### Criar o arquivo de configuração
-
-```bash
-vim Vagrantfile
-```
-
 O arquivo `Vagrantfile` descreve toda a infraestrutura das máquinas virtuais.
 
 ---
@@ -188,16 +182,6 @@ mkdir -p ansible/{inventories,playbooks,roles}
 ```
 
 Cria a estrutura base para organização do inventory, playbooks e roles.
-
----
-
-### Criar o arquivo de configuração do Ansible
-
-```bash
-touch ansible/ansible.cfg
-```
-
-Centraliza configurações como inventory padrão e parâmetros de conexão SSH.
 
 ---
 
