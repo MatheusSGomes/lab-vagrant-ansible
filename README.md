@@ -274,6 +274,7 @@ vagrant destroy server1
 ### Ciclo padrão para o laboratório:
 ```bash
 vagrant up
+cd ansible
 ansible-playbook playbooks/nginx.yml
 vagrant destroy -f
 ```
